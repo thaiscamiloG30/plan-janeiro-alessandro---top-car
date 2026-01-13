@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Top Car | Planeamento Janeiro</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+
+        .rocket-transition {
+            transition: left 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 antialiased text-center">
+
+    <!-- Cabeçalho -->
+    <header class="bg-[#0f172a]/80 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md text-left">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-orange-500 p-2 rounded-lg shadow-lg shadow-orange-500/20">
+                        <i data-lucide="layout-dashboard" class="text-white w-6 h-6"></i>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <h1 class="font-bold text-xl tracking-tight text-white uppercase italic leading-none text-left">Top Car</h1>
+                        <div class="h-4 w-px bg-slate-700"></div>
+                        <!-- Logo G30 -->
+                        <div class="text-orange-500 flex items-center font-black italic text-2xl tracking-tighter">
+                            G30<span class="ml-1 not-italic opacity-80 underline decoration-2 offset-4">→</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex items-center">
+                <p class="text-[10px] md:text-xs font-black text-slate-400 uppercase tracking-[0.3em] italic text-center text-center">
+                    Planeamento Mensal <span class="text-orange-500 mx-1">|</span> Janeiro
+                </p>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Perfil Thais Camilo -->
+                <div class="hidden md:flex items-center gap-3 text-right">
+                    <div>
+                        <p class="text-xs font-bold text-white uppercase tracking-wider leading-none">Thais Camilo</p>
+                        <p class="text-[9px] text-orange-500 font-bold uppercase mt-1 text-right">Especialista G30</p>
+                    </div>
+                    <div class="w-8 h-8 bg-orange-500/10 rounded-full flex items-center justify-center text-orange-500 font-bold border border-orange-500/20 text-xs uppercase text-center">
+                        TC
+                    </div>
+                </div>
+
+                <div class="h-8 w-px bg-slate-800 hidden md:block"></div>
+
+                <!-- Perfil Alessandro -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:block text-right">
+                        <p class="text-sm font-semibold text-slate-200 uppercase">Alessandro</p>
+                    </div>
+                    <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-orange-500 font-bold border border-slate-700 shadow-sm relative text-sm uppercase text-center">
+                        A
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-orange-500 rounded-full border-2 border-[#0f172a] flex items-center justify-center text-center">
+                            <i data-lucide="zap" class="w-2 h-2 text-white fill-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+        
+        <!-- Barra de Progresso com Foguete -->
+        <section class="bg-[#0f172a] p-6 rounded-2xl shadow-xl border border-slate-800 relative overflow-hidden text-left">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <h2 class="text-sm font-black text-white uppercase tracking-widest mb-1 flex items-center gap-2 text-left">
+                        <i data-lucide="rocket" class="w-4 h-4 text-orange-500 text-left"></i>
+                        Status de Decolagem
+                    </h2>
+                    <p class="text-xs text-slate-400 font-medium italic text-left">Monitorização do Plano de Execução de Alessandro - Jan 2026</p>
+                </div>
+                <div class="text-right text-right">
+                    <span id="progress-percent" class="text-2xl font-black text-orange-500 italic tracking-tighter text-right">0%</span>
+                    <p id="progress-fraction" class="text-[10px] text-slate-500 font-bold uppercase text-right">0 de 12 Objetivos</p>
+                </div>
+            </div>
+            
+            <div class="relative h-4 bg-slate-800 rounded-full border border-slate-700 overflow-hidden mb-2 text-left">
+                <div id="progress-bar" class="absolute top-0 left-0 h-full bg-gradient-to-r from-orange-600 to-orange-400 transition-all duration-700 ease-out shadow-[0_0_15px_rgba(249,115,22,0.4)]" style="width: 0%"></div>
+            </div>
+            
+            <div class="relative h-8 mt-[-24px] pointer-events-none text-left">
+                <div id="rocket-container" class="absolute rocket-transition flex flex-col items-center" style="left: 0%; transform: translateX(-50%)">
+                    <div class="bg-orange-500 p-1.5 rounded-full shadow-lg shadow-orange-500/40 border border-white/20">
+                        <i data-lucide="rocket" class="w-4 h-4 text-white" style="transform: rotate(45deg)"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cartões de Métricas -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+            <div class="bg-[#0f172a] p-6 rounded-2xl shadow-xl border border-slate-800 border-t-4 border-orange-500 transition-all hover:translate-y-[-4px]">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-slate-800 rounded-lg"><i data-lucide="target" class="text-orange-500"></i></div>
+                    <span class="text-[10px] font-black text-orange-500 uppercase tracking-widest bg-orange-500/10 px-2 py-0.5 rounded-md border border-orange-500/20 text-center">Prioridade</span>
+                </div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 text-left">Pilar de Marketing</h4>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-3xl font-black text-white italic tracking-tighter">4,4</span>
+                    <span class="text-[10px] text-slate-500 font-bold uppercase tracking-tight text-left">Ajuste em Curso</span>
+                </div>
+            </div>
+
+            <div class="bg-[#0f172a] p-6 rounded-2xl shadow-xl border border-slate-800 border-t-4 border-orange-500 transition-all hover:translate-y-[-4px]">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-slate-800 rounded-lg"><i data-lucide="video" class="text-orange-500 text-center"></i></div>
+                    <span class="text-[10px] font-black text-orange-500 uppercase tracking-widest bg-orange-500/10 px-2 py-0.5 rounded-md border border-orange-500/20 text-center">Meta</span>
+                </div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 text-left">Vídeos Mensais</h4>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-3xl font-black text-white italic tracking-tighter">12 / 16</span>
+                    <span class="text-[10px] text-slate-500 font-bold uppercase tracking-tight text-left">Total Solicitado</span>
+                </div>
+            </div>
+
+            <div class="bg-[#0f172a] p-6 rounded-2xl shadow-xl border border-slate-800 border-t-4 border-orange-500 transition-all hover:translate-y-[-4px]">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-2 bg-slate-800 rounded-lg"><i data-lucide="instagram" class="text-orange-500 text-center"></i></div>
+                    <span class="text-[10px] font-black text-orange-500 uppercase tracking-widest bg-orange-500/10 px-2 py-0.5 rounded-md border border-orange-500/20 text-center">Constância</span>
+                </div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 text-left">Meta Stories</h4>
+                <div class="flex items-baseline gap-2 text-left">
+                    <span class="text-3xl font-black text-white italic tracking-tighter">03</span>
+                    <span class="text-[10px] text-slate-500 font-bold uppercase tracking-tight text-left text-left">Postagens / Dia</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
+            
+            <!-- Coluna Principal -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Plano de Execução Janeiro 2026 -->
+                <div class="bg-[#0f172a] rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                    <div class="p-6 border-b border-slate-800 flex justify-between items-center bg-[#1e293b]/30">
+                        <h3 class="font-bold text-white flex items-center gap-2 uppercase tracking-wide text-sm text-left text-left">
+                            <i data-lucide="list-checks" class="w-5 h-5 text-orange-500 text-left"></i>
+                            Plano de Execução Janeiro 2026
+                        </h3>
+                        <span id="tasks-open-count" class="text-[10px] font-black px-3 py-1 bg-orange-500/10 text-orange-500 border border-orange-500/20 rounded-full text-right">
+                            12 Tarefas em Aberto
+                        </span>
+                    </div>
+                    <div id="task-list" class="divide-y divide-slate-800/50">
+                        <!-- Injetado via JS -->
+                    </div>
+                </div>
+
+                <!-- Mix de Conteúdo Detalhado -->
+                <div class="bg-[#0f172a] rounded-2xl shadow-xl border border-slate-800 p-6 relative overflow-hidden text-left">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 blur-3xl rounded-full -mr-10 -mt-10 text-left"></div>
+                    <h3 class="font-bold text-white mb-6 flex items-center gap-2 uppercase tracking-wide text-sm relative z-10 text-left">
+                        <i data-lucide="camera" class="w-5 h-5 text-orange-500"></i>
+                        Estratégia de Vídeos (Jan 2026)
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative z-10 text-center">
+                        <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:border-orange-500/30 transition-all group">
+                            <div class="flex items-center justify-between mb-3 text-center text-center">
+                                <span class="text-2xl group-hover:scale-110 transition-transform">🚗</span>
+                                <span class="text-xl font-black text-orange-500 tracking-tighter text-center">04</span>
+                            </div>
+                            <h5 class="font-bold text-slate-100 text-xs italic uppercase text-center text-center text-center">Chamada Específica</h5>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:border-orange-500/30 transition-all group text-center">
+                            <div class="flex items-center justify-between mb-3 text-center text-center">
+                                <span class="text-2xl group-hover:scale-110 transition-transform text-center">⚡</span>
+                                <span class="text-xl font-black text-orange-500 tracking-tighter text-center">02</span>
+                            </div>
+                            <h5 class="font-bold text-slate-100 text-xs italic uppercase text-center text-center">Oportunidade Única</h5>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:border-orange-500/30 transition-all group text-center">
+                            <div class="flex items-center justify-between mb-3 text-center text-center">
+                                <span class="text-2xl group-hover:scale-110 transition-transform text-center">📹</span>
+                                <span class="text-xl font-black text-orange-500 tracking-tighter text-center text-center">02</span>
+                            </div>
+                            <h5 class="font-bold text-slate-100 text-xs italic uppercase text-center text-center">Test Drive Online</h5>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:border-orange-500/30 transition-all group text-center text-center text-center">
+                            <div class="flex items-center justify-between mb-3 text-center text-center">
+                                <span class="text-2xl group-hover:scale-110 transition-transform text-center">⭐</span>
+                                <span class="text-xl font-black text-orange-500 tracking-tighter text-center text-center">04</span>
+                            </div>
+                            <h5 class="font-bold text-slate-100 text-xs italic uppercase text-center text-center">Alto Valor</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Lateral -->
+            <div class="space-y-6 text-left">
+                <!-- Próximas Reuniões (ATUALIZADO) -->
+                <div class="bg-[#0f172a] rounded-2xl shadow-xl border border-slate-800 p-6 relative overflow-hidden text-left">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-orange-500/5 blur-2xl rounded-full -mr-8 -mt-8 text-left"></div>
+                    <h3 class="font-bold text-white mb-5 flex items-center gap-2 uppercase tracking-wide text-sm text-left">
+                        <i data-lucide="calendar-check" class="w-5 h-5 text-orange-500 text-left"></i>
+                        Próximas Reuniões
+                    </h3>
+                    <div class="space-y-3">
+                        <!-- Edição de Vídeos -->
+                        <div class="p-3 rounded-xl bg-slate-800/30 border border-slate-800 flex items-center gap-3 group hover:border-orange-500/20 transition-all text-left">
+                            <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500">
+                                <i data-lucide="scissors" class="w-5 h-5"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs font-bold text-white uppercase italic tracking-wider text-left">Edição de Vídeos</p>
+                                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-tighter text-left">Especialista Thairone</p>
+                            </div>
+                        </div>
+                        <!-- Tráfego Pago -->
+                        <div class="p-3 rounded-xl bg-slate-800/30 border border-slate-800 flex items-center gap-3 group hover:border-orange-500/20 transition-all text-left">
+                            <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <div class="text-left text-left">
+                                <p class="text-xs font-bold text-white uppercase italic tracking-wider text-left">Tráfego Pago</p>
+                                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-tighter text-left">Especialista Wirley</p>
+                            </div>
+                        </div>
+                        <!-- Reunião de SDR -->
+                        <div class="p-3 rounded-xl bg-slate-800/30 border border-slate-800 flex items-center gap-3 group hover:border-orange-500/20 transition-all text-left">
+                            <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div class="text-left text-left text-left">
+                                <p class="text-xs font-bold text-white uppercase italic tracking-wider text-left">Reunião de SDR</p>
+                                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-tighter text-left">Especialista Giovanna</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eventos Live -->
+                <div class="bg-orange-500 rounded-2xl shadow-2xl p-6 text-white overflow-hidden relative group text-left">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:scale-110 transition-transform duration-500">
+                        <i data-lucide="calendar" class="w-20 h-20 text-left"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-2 uppercase italic text-left">
+                        <i data-lucide="calendar" class="w-5 h-5 text-left text-left"></i>
+                        Lives Confirmadas
+                    </h3>
+                    <div class="space-y-3 text-left">
+                        <div class="bg-black/20 p-4 rounded-xl border border-white/10 backdrop-blur-sm text-left">
+                            <p class="text-white/70 font-black text-[10px] uppercase mb-1 text-left text-left">Próximo Sábado</p>
+                            <p class="font-bold text-lg leading-tight text-left">Primeira Live</p>
+                            <p class="text-sm text-white/90 font-medium italic text-left text-left">17 de Janeiro • 10:00h</p>
+                        </div>
+                        <div class="bg-black/20 p-4 rounded-xl border border-white/10 backdrop-blur-sm text-left">
+                            <p class="text-white/70 font-black text-[10px] uppercase mb-1 text-left text-left">Último Sábado</p>
+                            <p class="font-bold text-lg leading-tight text-left text-left text-left">Segunda Live</p>
+                            <p class="text-sm text-white/90 font-medium italic text-left text-left">24 de Janeiro • 10:00h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- O que assistir na plataforma G30 -->
+                <div class="bg-[#0f172a] rounded-2xl shadow-xl border border-slate-800 p-6 text-left">
+                    <h3 class="font-bold text-white mb-5 flex items-center gap-2 uppercase tracking-wide text-sm leading-tight text-left">
+                        <i data-lucide="book-open" class="w-5 h-5 text-orange-500 text-left text-left"></i>
+                        O que assistir na plataforma G30
+                    </h3>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center gap-3 p-3 rounded-xl border bg-slate-800/30 border-slate-800 group hover:border-orange-500/20 transition-all text-left">
+                            <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500 text-left text-left">
+                                <i data-lucide="zap" class="w-5 h-5 text-left text-left"></i>
+                            </div>
+                            <div class="flex-1 text-left text-left text-left">
+                                <p class="text-[10px] font-black text-orange-500 uppercase leading-none mb-1 text-left">Treinamento Vendas</p>
+                                <p class="text-xs font-bold text-slate-200 uppercase tracking-tight text-left">Vendedor Turbo</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl border bg-slate-800/30 border-slate-800 group hover:border-orange-500/20 transition-all text-left">
+                            <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500 text-left text-left">
+                                <i data-lucide="message-square" class="w-5 h-5 text-left text-left"></i>
+                            </div>
+                            <div class="flex-1 text-left text-left text-left">
+                                <p class="text-[10px] font-black text-orange-500 uppercase leading-none mb-1 text-left text-left">Equipe Comercial</p>
+                                <p class="text-xs font-bold text-slate-200 uppercase tracking-tight text-left text-left text-left">SDR DO ZERO G30 CLASS</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl border bg-slate-800/30 border-slate-800 group hover:border-orange-500/20 transition-all text-left text-left">
+                            <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500 text-left text-left">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-left text-left"></i>
+                            </div>
+                            <div class="flex-1 text-left text-left text-left">
+                                <p class="text-[10px] font-black text-orange-500 uppercase leading-none mb-1 text-left text-left text-left">Estratégico</p>
+                                <p class="text-xs font-bold text-slate-200 uppercase tracking-tight text-left text-left">TRAFEGO PAGO DO ZERO G30 CLASS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aviso de Rotina -->
+                <div class="bg-orange-500/5 border border-orange-500/20 p-5 rounded-2xl flex gap-3 text-left">
+                    <i data-lucide="clock" class="w-5 h-5 text-orange-500 shrink-0 text-left text-left"></i>
+                    <div class="text-left text-left text-left">
+                        <p class="text-xs font-black text-orange-500 uppercase tracking-widest mb-1 text-left text-left">Rotina de Performance</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed italic text-left text-left">
+                            A <strong>equipe</strong> deve dedicar 1 hora semanal aos conteúdos da plataforma para manter o alinhamento com as novidades da G30.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        let tasks = [
+            { id: 1, text: "Stories: 3 por dia (Manter Constância)", category: "Orgânico", completed: false },
+            { id: 2, text: "Gravar 4 provas sociais no mês", category: "Conteúdo", completed: false },
+            { id: 3, text: "4 Vídeos de Chamada Específica", category: "Ads", completed: false },
+            { id: 4, text: "2 Vídeos de Oportunidade Única", category: "Ads", completed: false },
+            { id: 5, text: "2 Vídeos de Test Drive Online", category: "Conteúdo", completed: false },
+            { id: 6, text: "4 Vídeos de Conteúdo de Alto Valor", category: "Autoridade", completed: false },
+            { id: 7, text: "Bloco de ligações (1 vez na semana)", category: "Comercial", completed: false },
+            { id: 8, text: "Criar roteiros das lives no Gideão", category: "Planeamento", completed: false },
+            { id: 9, text: "Realizar Lives (17/01 e 24/01)", category: "Vendas", completed: false },
+            { id: 10, text: "Vendedor: Assistir G30 CLASS SDR DO ZERO", category: "Treinamento", completed: false },
+            { id: 11, text: "Vendedores: Assistir VENDEDOR TURBO", category: "Treinamento", completed: false },
+            { id: 12, text: "Assistir 1h/semana de conteúdos G30", category: "Equipe", completed: false }
+        ];
+
+        function renderTasks() {
+            const taskList = document.getElementById('task-list');
+            const openCountEl = document.getElementById('tasks-open-count');
+            
+            taskList.innerHTML = '';
+            
+            let completedCount = 0;
+            
+            tasks.forEach(task => {
+                if(task.completed) completedCount++;
+                
+                const taskItem = document.createElement('div');
+                taskItem.className = `p-4 flex items-center gap-4 hover:bg-slate-800/40 transition-all cursor-pointer group ${task.completed ? 'opacity-40' : ''} text-left`;
+                taskItem.onclick = () => toggleTask(task.id);
+                
+                taskItem.innerHTML = `
+                    <button class="w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all ${task.completed ? 'bg-orange-500 border-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]' : 'border-slate-600 group-hover:border-orange-400'}">
+                        ${task.completed ? '<i data-lucide="check" class="w-4 h-4 text-white"></i>' : ''}
+                    </button>
+                    <div class="flex-1 text-left text-left text-left text-left text-left text-left text-left">
+                        <p class="text-sm font-medium ${task.completed ? 'line-through text-slate-500' : 'text-slate-200 text-left text-left text-left text-left'} text-left text-left text-left">
+                            ${task.text}
+                        </p>
+                        <span class="text-[9px] uppercase font-black tracking-tighter text-orange-500/80 text-left text-left text-left text-left text-left">${task.category}</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-700 group-hover:translate-x-1 transition-transform text-left text-left text-left text-left text-left text-left"></i>
+                `;
+                taskList.appendChild(taskItem);
+            });
+
+            const openCount = tasks.length - completedCount;
+            openCountEl.innerText = `${openCount} Tarefas em Aberto`;
+
+            updateProgress(completedCount);
+            lucide.createIcons();
+        }
+
+        function toggleTask(id) {
+            tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+            renderTasks();
+        }
+
+        function updateProgress(completedCount) {
+            const percent = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
+            
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('rocket-container').style.left = `${percent}%`;
+            document.getElementById('progress-percent').innerText = `${percent}%`;
+            document.getElementById('progress-fraction').innerText = `${completedCount} de ${tasks.length} Objetivos`;
+        }
+
+        window.onload = () => {
+            renderTasks();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
